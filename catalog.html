@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: rgb(53, 48, 48);
+        }
+
+        .cat {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+
+
+        }
+
+        h1 {
+            font-weight: bold;
+            color: aliceblue;
+        }
+
+        .card-text {
+            font-weight: bold;
+
+            font-style: italic;
+        }
+
+        #cat_card {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .card {
+            width: 45%;
+            padding: 1%;
+            background-color: rgb(123, 124, 124);
+            margin: 2%;
+
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Мемы</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link" href="index.html">Главная</a>
+                    <a class="nav-link active" aria-current="page" href="catalog.html">Мемы</a>
+                    <a class="nav-link" href="create.html">Создать свой мем</a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Каталог -->
+    <section class="cat">
+        <h1 class="kursiv">Мемчики</h1>
+        <div id="cat_card">
+
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
+        integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Добавление карточек в каталог
+        const catalog = document.getElementById("cat_card")
+        function addCard(imgUrl, text) {
+            const card = document.createElement('div')
+            card.className = 'card'
+
+            const img = document.createElement('img')
+            img.src = imgUrl
+
+            img.className = 'card-img-top'
+
+            const body = document.createElement('div')
+            body.className = 'card-body';
+
+            const p = document.createElement('p')
+            p.className = 'card-text'
+            p.textContent = text
+
+            body.appendChild(p);
+            card.appendChild(img);
+            card.appendChild(body);
+            catalog.appendChild(card);
+
+        }
+
+        addCard('https://i.pinimg.com/736x/f6/89/83/f68983b4cfeb4ea1502500e1766ab05e.jpg', '');
+        addCard('https://i.pinimg.com/736x/c0/a9/d4/c0a9d4d4ff7034183c230f24c6c34859.jpg', '');
+        addCard('https://i.pinimg.com/1200x/d7/da/76/d7da7610766f6b120c6a4a6d282ba599.jpg', '');
+        addCard('https://i.pinimg.com/736x/d1/9c/6d/d19c6d6642f9804461cb02ab1c9ce3ff.jpg', '');
+        addCard('https://i.pinimg.com/736x/7c/9f/79/7c9f795b84f067c07810790ba14cf7ea.jpg', '');
+        addCard('https://i.pinimg.com/736x/05/56/10/055610e7659af491f7e16e486d8aba4d.jpg', '');
+        addCard('https://i.pinimg.com/736x/21/90/02/2190024229c70dc51209b1026b3778e9.jpg', 'Когда сел отвечать домашку');
+        addCard('https://i.pinimg.com/736x/a4/ba/2b/a4ba2bf1e24e7e6c3922db1509f3d4d8.jpg', 'Когда увидел количество билетов по экзамену');
+        addCard('https://i.pinimg.com/736x/03/5f/b2/035fb20f5c07236cf864591e26d49541.jpg', '');
+        addCard('https://i.pinimg.com/736x/4e/f1/bf/4ef1bf456e309c640061d73c7ca97a9c.jpg', '');
+        addCard('https://i.pinimg.com/736x/03/fe/12/03fe12f448db2889eaab15ea82c418fe.jpg', 'Сессия просто появляется где то на горизонте. Также я:');
+        addCard('https://i.pinimg.com/736x/bf/9f/8f/bf9f8fc481bf4cc1988c2a54429792e1.jpg', '')
+        addCard('https://i.pinimg.com/736x/52/89/4e/52894e0fbb5cca1805d4fa03db4ee720.jpg', '')
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: rgb(53, 48, 48);
+        }
+
+        .create {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+        }
+
+        #canvas {
+            max-width: 30%;
+            height: auto;
+            border: 4px solid #fff;
+            border-radius: 8px;
+            background: #ddd;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            width: 30%;
+        }
+
+        .btn-row .create-btn {
+            flex: 1;
+            width: auto;
+
+        }
+
+        h1 {
+            color: #ffffff;
+        }
+
+        button {
+            background-color: #ffffff;
+            width: 20%;
+            border-radius: 6px;
+
+        }
+
+        #fileInput {
+            background-color: #ffffff4d;
+            border-radius: 6px;
+        }
+
+        #up,
+        #low {
+            width: 30%;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="catalog.html">Мемы</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link " href="index.html">Главная</a>
+                    <a class="nav-link" href="catalog.html">Мемы</a>
+                    <a class="nav-link active" aria-current="page" href="create.html">Создать свой мем</a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Создание мема -->
+    <section class="create" id="create">
+        <h1>Создай свой мем</h1>
+
+        <input type="file" id="fileInput" accept="image/*">
+
+        <canvas id="canvas" width="300" height="300"></canvas>
+        <input type="text" id="up" placeholder="Верхний текст">
+        <input type="text" id="low" placeholder="Нижний текст">
+        <div class="btn-row">
+            <button class="create-btn" id="btncreat">Создать</button>
+            <button class="create-btn" id="btnSave" style="display:none">Сохранить</button>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
+        integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq"
+        crossorigin="anonymous"></script>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const fileInput = document.getElementById('fileInput');
+        const upInput = document.getElementById('up');
+        const lowInput = document.getElementById('low');
+        const btnCreate = document.getElementById('btncreat');
+        const btnSave = document.getElementById('btnSave');
+
+        let currentImage = null;
+
+
+        function getFontSize() {
+            return Math.min(Math.max(canvas.width / 18, 16), 60);
+        }
+
+
+        function updateMaxLength() {
+            const fontSize = getFontSize();
+            const maxWidth = canvas.width * 0.9;
+            const avgCharWidth = fontSize * 0.62;
+            const maxChars = Math.max(5, Math.floor(maxWidth / avgCharWidth));
+
+            upInput.maxLength = maxChars;
+            lowInput.maxLength = maxChars;
+            upInput.value = upInput.value.slice(0, maxChars);
+            lowInput.value = lowInput.value.slice(0, maxChars);
+        }
+
+
+        function drawText(text, isTop) {
+            if (!text) return;
+
+            const fontSize = getFontSize();
+            const pad = fontSize * 0.3;
+
+            ctx.font = `bold ${fontSize}px Impact, "Arial Black", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.lineWidth = Math.max(2, fontSize / 10);
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = 'black';
+            ctx.fillStyle = 'white';
+
+            const x = canvas.width / 2;
+            const y = isTop
+                ? pad
+                : canvas.height - pad - fontSize;
+
+            ctx.strokeText(text, x, y);
+            ctx.fillText(text, x, y);
+        }
+
+
+        function render(withText) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (currentImage) {
+                ctx.drawImage(currentImage, 0, 0);
+            }
+
+            if (withText) {
+                drawText(upInput.value.toUpperCase().trim(), true);
+                drawText(lowInput.value.toUpperCase().trim(), false);
+            }
+        }
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const img = new Image();
+            img.onload = () => {
+                currentImage = img;
+                canvas.width = img.width;
+                canvas.height = img.height;
+
+                btnSave.style.display = 'none';
+                updateMaxLength();
+                render(false);
+            };
+            img.src = URL.createObjectURL(file);
+        };
+
+
+        btnCreate.onclick = () => {
+            if (!currentImage) {
+                alert('Сначала загрузите картинку');
+                return;
+            }
+            render(true);
+            upInput.value = '';
+            lowInput.value = '';
+            btnSave.style.display = 'inline-block';
+        };
+
+        btnSave.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'meme.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+    </script>
+</body>
+
+</html>

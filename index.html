@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+
+    <style>
+        body {
+            background-color: rgb(53, 48, 48);
+        }
+
+        .home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 9%;
+
+        }
+
+        .hdiv {
+            background-color: rgb(102, 98, 98);
+            padding: 10%;
+            border-radius: 6px;
+        }
+
+        .hdiv * {
+            color: rgb(252, 252, 252);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="catalog.html">Мемы</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" aria-current="page" href="index.html">Главная</a>
+                    <a class="nav-link" href="catalog.html">Мемы</a>
+                    <a class="nav-link" href="create.html">Создать свой мем</a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- приветствие -->
+    <section class="home">
+        <div class="hdiv">
+            <h1>Познай мир мемов</h1>
+            <p>Отвлекись от дел, смотри, вдохновляйся и твори</p>
+            <a href="catalog.html">Смотреть мемы</a>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
+        integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
